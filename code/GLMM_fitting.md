@@ -756,6 +756,22 @@ print(paste0("Percent of deaths in control of DW experiment, replicate 1 that we
 
     ## [1] "Percent of deaths in control of DW experiment, replicate 1 that were WT when week 3 is excluded: 100%, equals 0.5? -> estimate = 2/2 (100), p-value = 0.5, 95% CI: [0.158113883008419, 1]"
 
+``` r
+# Survivorship in rep1 when week3 is excluded
+dw.spider.controls.r1.wk3.gone = spider %>% mutate(week = `week/day`) %>% filter(predator_code == "CONTROL", 
+                                       is.na(predator_status) | predator_status != "Hole in cage",
+                                       zyg == "hetero", rep == "R1", week!=3) %>%
+  summarize(num_survive = sum(survived == "alive"),
+            num_dead = sum(survived != "alive"))  %>%
+  mutate(
+    total_mosq = num_survive + num_dead
+  )
+
+print(paste0("Percent of mosquitoes that survived in the control arena (DW experiment, rep1, week 3 excluded): ", dw.spider.controls.r1.wk3.gone$num_survive*100/dw.spider.controls.r1.wk3.gone$total_mosq,"%"))
+```
+
+    ## [1] "Percent of mosquitoes that survived in the control arena (DW experiment, rep1, week 3 excluded): 96.7213114754098%"
+
 ### Check survivorship outside of control group
 
 ``` r
